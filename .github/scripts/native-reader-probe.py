@@ -13,9 +13,10 @@ from pathlib import Path
 
 
 SOURCE_TREE = "dc8d7113c0e75c1517f59f42507191dffd0e0c85"
-READER_VERSION = (
-    "1.0.1 sha256:a2882c2c2c436752117e33e1708ce6677f3ef5441e2601d4aa8f9d8109fc3436"
+READER = json.loads(
+    (Path(__file__).resolve().parents[2] / "scripts/release-reader.json").read_bytes()
 )
+READER_VERSION = f"{READER['version']} {READER['build']}"
 TARGETS = {
     "ubuntu-22.04": (
         "Linux",

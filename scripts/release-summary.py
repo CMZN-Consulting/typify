@@ -53,6 +53,8 @@ def check_foreign_headers(report, target, foreign_build):
 
 
 def summarize(directory, commit, frozen):
+    reader = read_json(Path(__file__).with_name("release-reader.json"))
+    expected_version = f"{reader['version']} {reader['build']}"
     results = []
     versions = set()
     common_transcripts = set()
@@ -86,8 +88,8 @@ def summarize(directory, commit, frozen):
             digest = hashlib.sha256(transcript).hexdigest()
             counts = (capture["v12Invocations"], capture["extensionInvocations"])
             require(
-                re.fullmatch(r"1\.0\.0 sha256:[0-9a-f]{64}", version),
-                f"{target}: reader build syntax",
+                version == expected_version,
+                f"{target}: reader version or source build differs from the release pin",
             )
             require(
                 commit == build["source"]["commit"]
