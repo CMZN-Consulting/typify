@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-exec racket "$(dirname "$0")/../src/main.rkt" "$@"
+exec racket -y "$(dirname "$0")/../src/main.rkt" "$@"
