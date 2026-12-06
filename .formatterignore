@@ -5,6 +5,10 @@
 /test/release-fixtures/
 /test/overlays/v12-stage4.json
 
+# The native fmt gate compares hand-authored examples and captured output bytes.
+/test/fmt-gate/cases/
+/test/fmt-gate/fixtures/
+
 # The licence: release archives carry it byte for byte, and its third-party
 # texts stand as their authors wrote them.
 /LICENSE

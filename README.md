@@ -121,6 +121,15 @@ racket src/main.rkt --version
 racket src/main.rkt emit Typify
 ```
 
+With Bun installed, run `bun install --frozen-lockfile` and `bun run format:check` to check repository layout. `bun run format` applies the changes. The shared formatter is a development dependency. Reader builds and installations require no Bun packages. The shared CLI formats tracked documentation, scripts, configuration and Racket source. For `.rkt` files, both commands select `scripts/format.rkt`, the same printer the kernel uses. For `.typify` files they run the reader from this checkout, so contributors can work on the language without installing a previous release. Files listed in `.formatterignore` keep their bytes for independent replay.
+
+To format declarations and programs from the example above with the reader in your checkout, run:
+
+```sh
+racket src/main.rkt fmt catalog-language.typify --write
+racket src/main.rkt fmt catalog-language.typify Catalog catalog.typify --write
+```
+
 - **Runtime & grammar**: The runtime depends only on the Racket `base` package. Class matching uses interval automata and pinned Unicode 17.0 data without an external solver. Source `.rkt` and `.lean` files contain no comments; declarations carry formal syntax and terms, while prose belongs in documentation. Emitted grammars recognize line formation under declared forms and classes, while the reader separately enforces counts, ordering, library evaluations, and declaration references. Inspect host-derived state bounds via `racket src/main.rkt check catalog-language.typify --bounds --json`.
 - **Diagnostics**: Native diagnostics use the closed registry in [src/diagnostics.rkt](src/diagnostics.rkt) and report in deterministic file, line, column, and detection order. Empty class languages emit non-fatal `N_CLASS_EMPTY` notes with explicit `empty` witness records; file, usage, and missing-file diagnostics carry a null range; `diagnostic-data-projection` selects each code's required comparison fields.
-- **Verification**: Run `racket test/smoke.rkt` for a fast Racket-only check, and format source with `racket scripts/format.rkt --write`. For the full test suite (`raco test test`), build the pinned independent GBNF validator (`CMake` and a C++ compiler) using the preparation steps in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). `racket scripts/ci.rkt --defer-blind --output kernel-check.json` measures internal kernel checks separately from full frozen-corpus replay (`TYPIFY_BLIND_MODE=full`) and `Lean / zero sorry` verification.
+- **Verification**: Run `racket test/smoke.rkt` for a fast Racket-only check. For the full test suite (`raco test test`), build the pinned independent GBNF validator (`CMake` and a C++ compiler) using the preparation steps in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). `racket scripts/ci.rkt --defer-blind --output kernel-check.json` measures internal kernel checks separately from full frozen-corpus replay (`TYPIFY_BLIND_MODE=full`) and `Lean / zero sorry` verification.

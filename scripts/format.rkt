@@ -73,10 +73,22 @@
 (module+
  main
  (define arguments (vector->list (current-command-line-arguments)))
- (unless (or (null? arguments) (equal? arguments '("--check")) (equal? arguments '("--write")))
-   (displayln "usage: racket scripts/format.rkt [--check | --write]" (current-error-port))
-   (exit 2))
- (define result (format-repository #:write? (equal? arguments '("--write"))))
- (write-json result)
- (newline)
- (exit (if (hash-ref result 'pass) 0 1)))
+ (cond
+  ((and (= (length arguments) 2) (equal? (car arguments) "--stdin"))
+   (define root (current-directory))
+   (define references (frozen-reference-files root))
+   (when (and (directory-exists? (build-path root "test" "ask-gate")) (null? references))
+     (error 'format "Frozen reference custody is unverified"))
+   (if (member (cadr arguments) references)
+     (copy-port (current-input-port) (current-output-port))
+     (display (format-source (port->string (current-input-port))))))
+  ((or (null? arguments) (equal? arguments '("--check")) (equal? arguments '("--write")))
+   (define result (format-repository #:write? (equal? arguments '("--write"))))
+   (write-json result)
+   (newline)
+   (exit (if (hash-ref result 'pass) 0 1)))
+  (else
+   (displayln
+    "usage: racket scripts/format.rkt [--check | --write | --stdin PATH]"
+    (current-error-port))
+   (exit 2))))
