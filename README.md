@@ -36,7 +36,7 @@ The 1.0.0 release publishes standalone archives on [GitHub Releases](https://git
 | macOS `ARM64`    | [typify-macos-aarch64.tar.gz](https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0/typify-macos-aarch64.tar.gz) | [`ghcr.io/cmzn-consulting/typify-macos-aarch64:1.0.0`](https://github.com/CMZN-Consulting/typify/pkgs/container/typify-macos-aarch64)   |
 | Windows `x86_64` | [typify-windows-x86_64.zip](https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0/typify-windows-x86_64.zip)     | [`ghcr.io/cmzn-consulting/typify-windows-x86_64:1.0.0`](https://github.com/CMZN-Consulting/typify/pkgs/container/typify-windows-x86_64) |
 
-The [installation guide](docs/install.md) describes SLSA attestation (`gh attestation verify`) and manifest tree checks. To unpack an archive manually on Linux or macOS, start in a directory containing only your downloaded archive:
+The [installation guide](docs/install.md) describes Sigstore build-provenance attestations (`gh attestation verify`) and manifest tree checks. To unpack an archive manually on Linux or macOS, start in a directory containing only your downloaded archive:
 
 ```sh
 tar -xzpf typify-*.tar.gz
