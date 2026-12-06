@@ -5,6 +5,6 @@
     "format:check": "FORMATTER_TYPIFY=\"$PWD/scripts/typify-from-source.sh\" formatter check --racket-printer scripts/format.rkt"
   },
   "devDependencies": {
-    "@cmzn-consulting/formatter": "github:CMZN-Consulting/formatter#v0.2.0"
+    "@cmzn-consulting/formatter": "github:CMZN-Consulting/formatter#v0.2.1"
   }
 }
