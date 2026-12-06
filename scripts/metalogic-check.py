@@ -16,6 +16,7 @@ EXPECTED_LEAN_VERSION_SUBSTR = "Lean (version 4.36.0,"
 REPO_SLUG = "CMZN-Consulting/typify"
 WIKI_SECTION_WELCOME = "Metalogic.md"
 WIKI_LAW_PREFIX = "Metalogic-"
+WIKI_RELEASE = "v1.0.1"
 
 ALLOWED_AXIOMS = [
     "Classical.choice",
@@ -1204,6 +1205,43 @@ def extract_display_math_blocks(md_text: str) -> list[str]:
     return blocks
 
 
+def equivalent_wiki_release(repo_dir: Path, candidate: str) -> str:
+    git = ["git", "-C", str(repo_dir)]
+    tag = subprocess.run(
+        [*git, "rev-parse", "--verify", f"refs/tags/{WIKI_RELEASE}^{{commit}}"],
+        capture_output=True,
+        text=True,
+    )
+    if tag.returncode:
+        raise GateFailure("missing-wiki-release", f"Cannot resolve {WIKI_RELEASE}")
+    published = tag.stdout.strip()
+    if subprocess.run(
+        [*git, "merge-base", "--is-ancestor", published, candidate]
+    ).returncode:
+        raise GateFailure(
+            "unrelated-wiki-release", f"{published} is not an ancestor of {candidate}"
+        )
+    inputs = ["lean", "src", "test/metalogic-conformance.json"]
+    if subprocess.run(
+        [
+            *git,
+            "diff",
+            "--quiet",
+            "--no-ext-diff",
+            "--no-textconv",
+            published,
+            candidate,
+            "--",
+            *inputs,
+        ]
+    ).returncode:
+        raise GateFailure(
+            "wiki-release-inputs-differ",
+            f"{WIKI_RELEASE} and {candidate} must match at {', '.join(inputs)} for a rehearsal using published links",
+        )
+    return published
+
+
 def check_full_gate(
     repo_dir: Path,
     wiki_dir: Path,
@@ -1214,7 +1252,13 @@ def check_full_gate(
     lean_bin: str | None,
     reader_bin: str | None,
     allow_placeholder_sha: bool = False,
+    rehearsal: bool = False,
 ) -> dict:
+    if rehearsal and allow_uncommitted:
+        raise GateFailure(
+            "uncommitted-rehearsal",
+            "Rehearsals require committed source and wiki trees",
+        )
     src_result = check_source_side(
         repo_dir, source_ref, allow_uncommitted, lean_bin, reader_bin
     )
@@ -1304,10 +1348,10 @@ def check_full_gate(
     welcome_text = welcome_bytes.decode("utf-8")
     if "\r" in welcome_text:
         raise GateFailure("wiki-crlf", f"{WIKI_SECTION_WELCOME} contains CR")
-    if not welcome_text.startswith("As of v1.0.1\n"):
+    if not welcome_text.startswith(f"As of {WIKI_RELEASE}\n"):
         raise GateFailure(
             "wiki-stamp-missing",
-            f"{WIKI_SECTION_WELCOME} missing 'As of v1.0.1' header",
+            f"{WIKI_SECTION_WELCOME} missing 'As of {WIKI_RELEASE}' header",
         )
 
     welcome_links = extract_markdown_links(welcome_text)
@@ -1333,9 +1377,10 @@ def check_full_gate(
         page_text = raw_page.decode("utf-8")
         if "\r" in page_text:
             raise GateFailure("wiki-crlf", f"{page_name} contains CR")
-        if not page_text.startswith("As of v1.0.1\n"):
+        if not page_text.startswith(f"As of {WIKI_RELEASE}\n"):
             raise GateFailure(
-                "wiki-stamp-missing", f"{page_name} missing 'As of v1.0.1' header"
+                "wiki-stamp-missing",
+                f"{page_name} missing 'As of {WIKI_RELEASE}' header",
             )
 
         math_blocks = extract_display_math_blocks(page_text)
@@ -1359,6 +1404,10 @@ def check_full_gate(
                 "source-link-count",
                 f"{page_name} must have exact 2 source links, found {len(ext_links)}: {ext_links}",
             )
+        if rehearsal and not verified_pages:
+            candidate_prefix = f"https://github.com/{REPO_SLUG}/blob/{source_sha}/"
+            if not ext_links[0][1].startswith(candidate_prefix):
+                commit_for_links = equivalent_wiki_release(repo_dir, source_sha)
         expected_stmt_url = f"https://github.com/{REPO_SLUG}/blob/{commit_for_links}/{law['statementPath']}"
         expected_proof_url = (
             f"https://github.com/{REPO_SLUG}/blob/{commit_for_links}/{law['proofPath']}"
@@ -1389,6 +1438,7 @@ def check_full_gate(
         "sourceCommit": source_sha,
         "sourceTree": source_tree,
         "wikiCommit": wiki_sha,
+        "wikiLinkCommit": commit_for_links,
         "wikiTree": wiki_tree,
         "lineEndingPolicy": "LF-only",
         "sectionPages": verified_pages,
@@ -1645,7 +1695,9 @@ def run_controls(
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--mode", choices=["render-tex", "ci", "full", "controls"], required=True
+        "--mode",
+        choices=["render-tex", "ci", "full", "rehearsal", "controls"],
+        required=True,
     )
     ap.add_argument("--repo-dir", default=".")
     ap.add_argument("--wiki-dir")
@@ -1676,10 +1728,10 @@ def main() -> int:
                 "pass": True,
                 **res,
             }
-        elif args.mode == "full":
+        elif args.mode in ("full", "rehearsal"):
             if not args.wiki_dir:
                 raise GateFailure(
-                    "missing-wiki-dir", "--wiki-dir is required for --mode full"
+                    "missing-wiki-dir", f"--wiki-dir is required for --mode {args.mode}"
                 )
             payload = check_full_gate(
                 repo_dir,
@@ -1691,6 +1743,7 @@ def main() -> int:
                 args.lean_bin,
                 args.reader_bin,
                 allow_placeholder_sha=args.allow_placeholder_sha,
+                rehearsal=args.mode == "rehearsal",
             )
         else:
             if not args.wiki_dir:

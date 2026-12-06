@@ -104,6 +104,8 @@ The answer includes the form you can write, the term it produces, its count and 
 
 The release-blocking check `Lean / zero sorry` (`scripts/metalogic-check.py`) compiles every tracked `.lean` module, audits kernel axiom dependencies, reflects each `Prop` mechanically into canonical TeX, and replays [`test/metalogic-conformance.json`](test/metalogic-conformance.json) against the packaged reader.
 
+Tagged releases require all six wiki proof and statement links to point to the exact release commit. A manual branch rehearsal also accepts links to the wiki’s published release when that tag is an ancestor and its Lean tree, reader source and conformance fixture match the candidate byte for byte. The verification receipt records both commits.
+
 ## Documentation
 
 - **Guides & Reference**: [Documentation Wiki](https://github.com/CMZN-Consulting/typify/wiki) · [Language](https://github.com/CMZN-Consulting/typify/wiki/Language) · [Command line](https://github.com/CMZN-Consulting/typify/wiki/Command-line) · [Examples](https://github.com/CMZN-Consulting/typify/wiki/Examples)

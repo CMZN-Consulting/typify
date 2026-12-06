@@ -257,6 +257,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -292,10 +293,12 @@ jobs:
             --source-ref "${{ github.sha }}" --lean-bin "$RUNNER_TEMP/lean4/bin" \
             --reader-bin "$RUNNER_TEMP/unpack/typify/bin/typify" \
             --output "$RUNNER_TEMP/lean-zero-sorry.json"
-      - name: Check every law page of the wiki against its Lean statement and the released source
+      - name: Verify wiki proof links and formulas against the candidate
         shell: bash
+        env:
+          WIKI_GATE: ${{ github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && 'rehearsal' || 'full' }}
         run: |
-          python3 -B scripts/metalogic-check.py --mode full --repo-dir . \
+          python3 -B scripts/metalogic-check.py --mode "$WIKI_GATE" --repo-dir . \
             --wiki-dir "$GITHUB_WORKSPACE/.release-wiki" \
             --source-ref "${{ github.sha }}" --lean-bin "$RUNNER_TEMP/lean4/bin" \
             --reader-bin "$RUNNER_TEMP/unpack/typify/bin/typify" \
