@@ -110,7 +110,7 @@ Tagged releases require all six wiki proof and statement links to point to the e
 
 - **Guides & Reference**: [Documentation Wiki](https://github.com/CMZN-Consulting/typify/wiki) · [Language](https://github.com/CMZN-Consulting/typify/wiki/Language) · [Command line](https://github.com/CMZN-Consulting/typify/wiki/Command-line) · [Examples](https://github.com/CMZN-Consulting/typify/wiki/Examples)
 - **Repository Specs**: [Installing & Verifying Typify](docs/install.md) · [Diagnostic Formats](docs/diagnostics.md) · [Ordered Plan Wire Format](docs/plan-wire.md) · [Observed Inputs](docs/inputs.md) · [Stage 5 Consumer Gate](docs/stage5.md)
-- **Conformance & Tooling**: [Public Conformance Corpus](test/corpus/MANIFEST.md) · [MCP Authoring Server](mcp/README.md) · [License & Third-Party Notices](LICENSE)
+- **Conformance & Tooling**: [Public Conformance Corpus](test/corpus/MANIFEST.md) · [MCP Authoring Server](mcp/README.md) · [MIT License & Third-Party Notices](LICENSE)
 
 ## Work from source
 
