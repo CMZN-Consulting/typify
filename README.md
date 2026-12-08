@@ -36,7 +36,7 @@ The `v1.0.0` release publishes standalone archives on [GitHub Releases](https://
 | macOS `ARM64`    | [typify-macos-aarch64.tar.gz](https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0/typify-macos-aarch64.tar.gz) | [`ghcr.io/cmzn-consulting/typify-macos-aarch64:1.0.0`](https://github.com/CMZN-Consulting/typify/pkgs/container/typify-macos-aarch64)   |
 | Windows `x86_64` | [typify-windows-x86_64.zip](https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0/typify-windows-x86_64.zip)     | [`ghcr.io/cmzn-consulting/typify-windows-x86_64:1.0.0`](https://github.com/CMZN-Consulting/typify/pkgs/container/typify-windows-x86_64) |
 
-The [installation guide](docs/install.md) describes Sigstore build-provenance attestations (`gh attestation verify`, including login-free verification with a downloaded public bundle via `--bundle`) and manifest tree checks. To unpack an archive manually on Linux or macOS into a new, empty directory (so nothing sits beside `typify/` during the manifest tree check):
+The [installation guide](docs/install.md) describes Sigstore build-provenance attestations (`gh attestation verify`, including login-free verification with a downloaded public bundle via `--bundle`) and manifest tree checks. To unpack an archive manually on Linux or macOS into a new, empty directory, starting from the directory that holds your one downloaded archive (so nothing sits beside `typify/` during the manifest tree check):
 
 ```sh
 mkdir typify-install
