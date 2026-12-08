@@ -74,15 +74,17 @@ gh attestation verify typify/MANIFEST.txt --repo CMZN-Consulting/typify \
   --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
 ```
 
-Without a GitHub login, download the public SLSA build-provenance bundle linked on the repository's [attestations page](https://github.com/CMZN-Consulting/typify/attestations) (for `v1.0.0`, attestation `71852820` covers all four platform archives and their `MANIFEST.txt` files) and pass it with `--bundle`:
+Without a GitHub login, download the public SLSA build-provenance bundle linked on the repository's [attestations page](https://github.com/CMZN-Consulting/typify/attestations) (for `v1.0.0`, attestation `71852820` covers all four platform archives and their `MANIFEST.txt` files) and pass it with `--bundle` (run the command on `typify/MANIFEST.txt` from `typify-install` after unpacking):
 
 ```sh
 curl -fsSL https://github.com/CMZN-Consulting/typify/attestations/71852820/download -o typify-v1.0.0.bundle.json
 gh attestation verify typify-linux-x86_64.tar.gz --bundle typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
   --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
-gh attestation verify typify/MANIFEST.txt --bundle typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
+gh attestation verify typify/MANIFEST.txt --bundle ../typify-v1.0.0.bundle.json --repo CMZN-Consulting/typify \
   --signer-workflow CMZN-Consulting/typify/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
 ```
+
+The commands require the file's SHA-256 in an attestation signed by the repository's release workflow for the specified tag. For another version, change the tag (and download that release's bundle from the attestations page). If you have independently pinned the release commit, add `--source-digest COMMIT`. Use `--format json` to inspect the verified statement and its named subjects. The command on the archive checks the archive; run the command on `typify/MANIFEST.txt` from the directory that holds `typify/`, after unpacking, to check the manifest.
 
 The same downloaded bundle can also be verified without `gh` using [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (v3):
 
@@ -92,8 +94,6 @@ cosign verify-blob-attestation --bundle typify-v1.0.0.bundle.json --new-bundle-f
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --type https://slsa.dev/provenance/v1 typify-linux-x86_64.tar.gz
 ```
-
-The commands require the file's SHA-256 in an attestation signed by the repository's release workflow for the specified tag. For another version, change the tag (and download that release's bundle from the attestations page). If you have independently pinned the release commit, add `--source-digest COMMIT`. Use `--format json` to inspect the verified statement and its named subjects. The first command checks the archive; run the second from the directory that holds `typify/`, after unpacking, to check the manifest.
 
 **By hand.** Compare the archive's sha256 with the hash from the attestation or from a pin you committed earlier: `sha256sum ARCHIVE` on Linux, `shasum -a 256 ARCHIVE` on macOS, `Get-FileHash -Algorithm SHA256 ARCHIVE` in PowerShell (it prints upper case; compare without regard to case). The release notes come from the same place as the archives, so a match with them shows only that the download is complete.
 
