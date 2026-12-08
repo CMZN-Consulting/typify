@@ -7,7 +7,7 @@
 ---
 
 - **Self-describing `#lang typify`** — Declare lexical classes (`is`), typed constructors (`term`), surface line forms (`form`, `does`), examples (`example`), multiplicity bounds (`count`), pure path state, and ordered rules in plain line-oriented files.
-- **Deterministic checking & grammar emission** — Exact interval automata over pinned Unicode 17.0 categories, closed native diagnostic codes with source ranges, and GBNF grammar emission (`typify emit`).
+- **Deterministic checking & grammar emission** — Exact interval automata over pinned Unicode 17.0 categories, closed native diagnostic codes with source ranges, and GBNF grammar emission (`typify emit --gbnf`).
 - **Machine-checked metalogic (`Lean 4`, zero `sorry`)** — Mechanically verified laws of [Formality](https://github.com/CMZN-Consulting/typify/wiki/Metalogic-Formality), [Conservative Extension](https://github.com/CMZN-Consulting/typify/wiki/Metalogic-Extension), and [Ontology Representation](https://github.com/CMZN-Consulting/typify/wiki/Metalogic-Ontology) in [`lean/`](lean).
 - **Standalone native binaries & OCI packages** — Self-contained executables for Linux, macOS, and Windows with Sigstore build-provenance attestations, OCI packages on GitHub Packages (`ghcr.io`), and an optional stdio [MCP server](mcp/README.md).
 
