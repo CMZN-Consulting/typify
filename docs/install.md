@@ -17,16 +17,16 @@ No other platform has an archive. Each archive unpacks to a directory `typify/` 
 
 ## Download
 
-The newest release's archive is at `https://github.com/CMZN-Consulting/typify/releases/latest/download/ASSET`. A script or a project that must run the same program every time uses the versioned URL `https://github.com/CMZN-Consulting/typify/releases/download/vX.Y.Z/ASSET` and checks the hashes below.
+The newest release's archive is at `https://github.com/CMZN-Consulting/typify/releases/latest/download/ASSET`. A script or a project that must run the same program every time uses the versioned URL `https://github.com/CMZN-Consulting/typify/releases/download/vX.Y.Z/ASSET` (for example `v1.0.0`) and checks the hashes below.
 
 ```sh
-curl -fLO https://github.com/CMZN-Consulting/typify/releases/download/vX.Y.Z/typify-linux-x86_64.tar.gz
+curl -fLO https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0/typify-linux-x86_64.tar.gz
 ```
 
 On Windows, PowerShell has `curl.exe`:
 
 ```powershell
-curl.exe -fLO https://github.com/CMZN-Consulting/typify/releases/download/vX.Y.Z/typify-windows-x86_64.zip
+curl.exe -fLO https://github.com/CMZN-Consulting/typify/releases/download/v1.0.0/typify-windows-x86_64.zip
 ```
 
 **GitHub Packages (OCI).** The same four attested archives and their `<platform>.MANIFEST.txt` files are also published as OCI artifacts on [GitHub Packages](https://github.com/orgs/CMZN-Consulting/packages?repo_name=typify) under `ghcr.io/cmzn-consulting/typify-<platform>:vX.Y.Z` (`linux-x86_64`, `linux-aarch64`, `macos-aarch64`, `windows-x86_64`) and indexed together under `ghcr.io/cmzn-consulting/typify:vX.Y.Z`. With an OCI client such as `oras`:
