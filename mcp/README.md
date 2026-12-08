@@ -37,13 +37,13 @@ Point a stdio MCP client at the Bun executable and the server. Use the absolute 
 
 With the Catalog declarations from the [repository example](../README.md), pass these arguments to the corresponding tools.
 
-| Tool    | Arguments                                                    | Result                                                                                                  |
-| ------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `ask`   | `{"language":"Catalog","word":"item"}`                       | The reader's declaration and accepted forms for `item`. An unknown word returns `status: "undeclared"`. |
-| `check` | `{}`                                                         | The declaration file's validation result and diagnostics.                                               |
-| `check` | `{"language":"Catalog","program":"item : journal = Survey"}` | The reader returns `["item","journal","Survey"]` in its terms.                                          |
+| Tool    | Arguments                                                                                   | Result                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `ask`   | `{"language":"Catalog","word":"item"}`                                                      | The reader's declaration and accepted forms for `item`. An unknown word returns `status: "undeclared"`. |
+| `check` | `{}`                                                                                        | The declaration file's validation result and diagnostics.                                               |
+| `check` | `{"language":"Catalog","program":"item : journal = Survey","programPath":"catalog.typify"}` | The reader returns `["item","journal","Survey"]` in its terms.                                          |
 
-To check a proposed change to the language itself, pass its complete source in `declarations`. To check a program whose declaration binds part of its filename, also pass the logical relative `programPath`. The server writes both texts under a fresh temporary directory per call. Native diagnostics retain their codes and source ranges in `structuredContent`. Rejected input sets the MCP tool error flag.
+To check a proposed change to the language itself, pass its complete source in `declarations`. To check a program whose declaration sets a `file` template (fixed or capturing part of its filename), also pass the logical relative `programPath` (otherwise it defaults to `program.typify`). The server writes both texts under a fresh temporary directory per call. Native diagnostics retain their codes and source ranges in `structuredContent`. Rejected input sets the MCP tool error flag.
 
 ## Preview a workplace
 
