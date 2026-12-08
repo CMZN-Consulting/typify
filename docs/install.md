@@ -1,6 +1,6 @@
 # Installing Typify
 
-The commands below apply to the four packaged readers published on the [v1.0.0 release](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0). For the `v1.0.1` source tag (which has no GitHub Release binaries) or earlier source tags such as `v1.0.0-rc.1`, follow the [contributor instructions](#contributors-run-from-source). The macOS and Windows sections describe vendor-documented first-run behavior. The observed Linux checks are identified below.
+The commands below apply to the four packaged readers published on the [v1.0.0 release](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0). For the `v1.0.1` source tag (which has no GitHub Release binaries), the source prerelease `v1.0.0-rc.1`, or the Racket stage tags `accepted/stage-1` through `accepted/stage-3` (not `v0.5.0`, which is the frozen TypeScript/Bun reader), follow the [contributor instructions](#contributors-run-from-source). The macOS and Windows sections describe vendor-documented first-run behavior. The observed Linux checks are identified below.
 
 ## Archives
 
