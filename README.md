@@ -13,7 +13,7 @@
 
 ## Install
 
-Install the standalone reader from [typify.science](https://typify.science) (verifies every unpacked file against `typify/MANIFEST.txt`):
+Install the standalone reader from [typify.science](https://typify.science) (downloads `latest` by default unless pinned via `TYPIFY_VERSION` or `--version`, verifies unpacked files against the archive's own `typify/MANIFEST.txt` and prints the archive and manifest SHA-256 without checking them against a published or attested digest, and omits the extra link, hard-link, directory-mode, empty-directory, and `MANIFEST.txt`-mode checks of [docs/install.md](docs/install.md); to verify authenticity, verify the attestation in [docs/install.md](docs/install.md)):
 
 ```sh
 curl -fsSL https://typify.science/install.sh | sh
