@@ -1,6 +1,6 @@
 # Installing Typify
 
-The commands below apply to the four packaged readers when they appear on the [1.0.0 release](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0). For the source prerelease `v1.0.0-rc.1`, follow the [contributor instructions](#contributors-run-from-source). The macOS and Windows sections describe vendor-documented first-run behavior. The observed Linux checks are identified below.
+The commands below apply to the four packaged readers published on the [v1.0.0 release](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0). For the `v1.0.1` source tag (which has no GitHub Release binaries) or earlier source tags such as `v1.0.0-rc.1`, follow the [contributor instructions](#contributors-run-from-source). The macOS and Windows sections describe vendor-documented first-run behavior. The observed Linux checks are identified below.
 
 ## Archives
 
@@ -158,7 +158,7 @@ Whether a download made with `curl` or `curl.exe`, or the unpacking of an archiv
 
 ## Contributors: run from source
 
-Contributors and anyone who wants Typify before the release need Racket 9.3 CS. A user of the release archives does not.
+Contributors and anyone running from source (including source tag `v1.0.1`) need Racket 9.3 CS. A user of the `v1.0.0` release archives does not.
 
 ```sh
 raco pkg install --scope user --no-setup --deps fail --name typify --link ./src

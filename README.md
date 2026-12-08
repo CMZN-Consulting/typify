@@ -27,7 +27,7 @@ irm https://typify.science/install.ps1 | iex
 
 ### Shipped binaries & GitHub Packages
 
-The 1.0.0 release publishes standalone archives on [GitHub Releases](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0) and OCI binary artifacts under [GitHub Packages](https://github.com/orgs/CMZN-Consulting/packages?repo_name=typify) (`ghcr.io/cmzn-consulting/typify:1.0.0` multi-platform index plus per-platform packages). No Racket installation is required.
+The `v1.0.0` release publishes standalone archives on [GitHub Releases](https://github.com/CMZN-Consulting/typify/releases/tag/v1.0.0) and OCI binary artifacts under [GitHub Packages](https://github.com/orgs/CMZN-Consulting/packages?repo_name=typify) (`ghcr.io/cmzn-consulting/typify:1.0.0` multi-platform index plus per-platform packages). No Racket installation is required. Source tag [`v1.0.1`](https://github.com/CMZN-Consulting/typify/tree/v1.0.1) has no GitHub Release binaries; to use `1.0.1`, run from source below.
 
 | Platform         | Release archive                                                                                                               | GitHub Package (OCI)                                                                                                                    |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
