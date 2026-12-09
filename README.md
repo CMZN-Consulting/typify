@@ -13,6 +13,8 @@
 
 ## Install
 
+The installer checks unpacked files against the archive's own manifest and prints the archive and manifest digests. For publisher provenance and the full set of file checks, follow the [installation guide](docs/install.md).
+
 Install the standalone reader from [typify.science](https://typify.science) (downloads `latest` by default unless pinned via `TYPIFY_VERSION` (or, for `install.sh`, `--version`), verifies unpacked files against the archive's own `typify/MANIFEST.txt` and prints the archive and manifest SHA-256 without checking them against a published or attested digest, and omits the extra link, hard-link, directory-mode, empty-directory, and `MANIFEST.txt`-mode checks of [docs/install.md](docs/install.md), plus the entries-beside-`typify/` check in `install.ps1`; to verify authenticity, verify the attestation in [docs/install.md](docs/install.md)):
 
 ```sh
