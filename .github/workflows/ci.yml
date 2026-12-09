@@ -47,7 +47,14 @@ jobs:
           printf '%s\n' "$RUNNER_TEMP/racket/bin" >> "$GITHUB_PATH"
       - name: Link source package without fetching dependencies
         run: raco pkg install --scope user --no-setup --deps fail --name typify --link ./src
+      - name: Cache pinned independent grammar validator
+        id: gbnf-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/decoder-build/bin/test-gbnf-validator
+          key: gbnf-validator-${{ runner.os }}-ubuntu-22.04-${{ env.TYPIFY_GBNF_VALIDATOR_REVISION }}
       - name: Build pinned independent grammar validator
+        if: steps.gbnf-cache.outputs.cache-hit != 'true'
         shell: bash
         env:
           GIT_LFS_SKIP_SMUDGE: "1"
@@ -64,6 +71,10 @@ jobs:
             -DLLAMA_BUILD_UI=OFF -DLLAMA_CONNECT=OFF -DLLAMA_OPENSSL=OFF \
             -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_CUDA=OFF -DGGML_BLAS=OFF
           cmake --build "$RUNNER_TEMP/decoder-build" --target test-gbnf-validator --parallel 4
+      - name: Export pinned independent grammar validator path
+        shell: bash
+        run: |
+          test -x "$RUNNER_TEMP/decoder-build/bin/test-gbnf-validator"
           printf 'TYPIFY_GBNF_VALIDATOR=%s\n' "$RUNNER_TEMP/decoder-build/bin/test-gbnf-validator" >> "$GITHUB_ENV"
       - name: Measure internal kernel checks without frozen corpus replay
         run: racket scripts/ci.rkt --group kernel --stage "$TYPIFY_ACCEPTANCE_STAGE" --defer-blind --output "${{ runner.temp }}/kernel-check.json"
