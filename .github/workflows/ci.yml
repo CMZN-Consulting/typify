@@ -49,7 +49,7 @@ jobs:
         run: raco pkg install --scope user --no-setup --deps fail --name typify --link ./src
       - name: Cache pinned independent grammar validator
         id: gbnf-cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ runner.temp }}/decoder-build/bin/test-gbnf-validator
           key: gbnf-validator-${{ runner.os }}-ubuntu-22.04-${{ env.TYPIFY_GBNF_VALIDATOR_REVISION }}
